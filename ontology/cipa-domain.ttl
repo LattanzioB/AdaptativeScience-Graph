@@ -1,12 +1,8 @@
 @prefix cipa: <https://w3id.org/cipa/ontology#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
-@prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
-@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
-@prefix sosa: <http://www.w3.org/ns/sosa/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 cipa:DomainOntology
@@ -16,25 +12,24 @@ cipa:DomainOntology
   owl:versionInfo "E1 ontology domain baseline"@es .
 
 cipa:Proyecto a owl:Class ; rdfs:label "Proyecto"@es .
-cipa:AreaConocimiento a owl:Class ; rdfs:subClassOf skos:Concept ; rdfs:label "Area de conocimiento"@es .
-cipa:EsquemaAreasConocimiento a owl:Class ; rdfs:subClassOf skos:ConceptScheme ; rdfs:label "Esquema de areas de conocimiento"@es .
-cipa:Protocolo a owl:Class ; rdfs:subClassOf sosa:Procedure ; rdfs:label "Protocolo"@es .
-cipa:EstadoProtocolo a owl:Class ; rdfs:subClassOf skos:Concept ; rdfs:label "Estado de protocolo"@es .
+cipa:AreaConocimiento a owl:Class ; rdfs:label "Area de conocimiento"@es .
+cipa:Protocolo a owl:Class ; rdfs:label "Protocolo"@es .
+cipa:EstadoProtocolo a owl:Class ; rdfs:label "Estado de protocolo"@es .
 cipa:Paso a owl:Class ; rdfs:label "Paso"@es .
 cipa:PasoMultimedia a owl:Class ; rdfs:subClassOf cipa:Paso ; rdfs:label "Paso multimedia"@es .
 cipa:PasoCuestionario a owl:Class ; rdfs:subClassOf cipa:Paso ; rdfs:label "Paso cuestionario"@es .
 cipa:Enunciado a owl:Class ; rdfs:label "Enunciado"@es .
 cipa:EnunciadoMultimedia a owl:Class ; rdfs:subClassOf cipa:Enunciado ; rdfs:label "Enunciado multimedia"@es .
 cipa:EnunciadoCuestionario a owl:Class ; rdfs:subClassOf cipa:Enunciado ; rdfs:label "Enunciado cuestionario"@es .
-cipa:TipoRespuesta a owl:Class ; rdfs:subClassOf skos:Concept ; rdfs:label "Tipo de respuesta"@es .
+cipa:TipoRespuesta a owl:Class ; rdfs:label "Tipo de respuesta"@es .
 cipa:OpcionRespuestaCuestionario a owl:Class ; rdfs:label "Opcion de respuesta de cuestionario"@es .
 cipa:Transicion a owl:Class ; rdfs:label "Transicion"@es .
-cipa:Muestra a owl:Class ; rdfs:subClassOf sosa:ObservationCollection ; rdfs:label "Muestra"@es .
-cipa:MuestraRespuesta a owl:Class ; rdfs:subClassOf sosa:Observation ; rdfs:label "Muestra respuesta"@es .
-cipa:Persona a owl:Class ; rdfs:subClassOf foaf:Person, prov:Agent ; rdfs:label "Persona"@es .
-cipa:Ubicacion a owl:Class ; rdfs:subClassOf geo:Feature ; rdfs:label "Ubicacion"@es .
+cipa:Muestra a owl:Class ; rdfs:label "Muestra"@es .
+cipa:MuestraRespuesta a owl:Class ; rdfs:label "Muestra respuesta"@es .
+cipa:Persona a owl:Class ; rdfs:subClassOf foaf:Person ; rdfs:label "Persona"@es .
+cipa:Ubicacion a owl:Class ; rdfs:label "Ubicacion"@es .
 cipa:AdjuntoMultimedia a owl:Class ; rdfs:label "Adjunto multimedia"@es .
-cipa:TipoExpertise a owl:Class ; rdfs:subClassOf skos:Concept ; rdfs:label "Tipo de expertise"@es .
+cipa:TipoExpertise a owl:Class ; rdfs:label "Tipo de expertise"@es .
 
 cipa:tieneNombre a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "tiene nombre"@es .
 cipa:tieneDescripcion a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "tiene descripcion"@es .
@@ -52,7 +47,7 @@ cipa:desdePaso a owl:ObjectProperty ; rdfs:domain cipa:Transicion ; rdfs:range c
 cipa:haciaPaso a owl:ObjectProperty ; rdfs:domain cipa:Transicion ; rdfs:range cipa:Paso ; rdfs:label "hacia paso"@es .
 cipa:disparadaPor a owl:ObjectProperty ; rdfs:domain cipa:Transicion ; rdfs:range cipa:OpcionRespuestaCuestionario ; rdfs:label "disparada por"@es .
 cipa:ejecutaProtocolo a owl:ObjectProperty ; rdfs:domain cipa:Muestra ; rdfs:range cipa:Protocolo ; rdfs:label "ejecuta protocolo"@es .
-cipa:respondidaPor a owl:ObjectProperty ; rdfs:subPropertyOf prov:wasAttributedTo ; rdfs:domain cipa:Muestra ; rdfs:range cipa:Persona ; rdfs:label "respondida por"@es .
+cipa:respondidaPor a owl:ObjectProperty ; rdfs:domain cipa:Muestra ; rdfs:range cipa:Persona ; rdfs:label "respondida por"@es .
 cipa:registradaEn a owl:ObjectProperty ; rdfs:domain cipa:Muestra ; rdfs:range cipa:Ubicacion ; rdfs:label "registrada en"@es .
 cipa:tieneRespuesta a owl:ObjectProperty ; rdfs:domain cipa:Muestra ; rdfs:range cipa:MuestraRespuesta ; rdfs:label "tiene respuesta"@es .
 cipa:correspondeAPaso a owl:ObjectProperty ; rdfs:domain cipa:MuestraRespuesta ; rdfs:range cipa:Paso ; rdfs:label "corresponde a paso"@es .
@@ -69,19 +64,18 @@ cipa:personaId a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain cipa
 cipa:urlAdjunto a owl:DatatypeProperty ; rdfs:domain cipa:AdjuntoMultimedia ; rdfs:range xsd:anyURI ; rdfs:label "URL de adjunto"@es .
 cipa:tipoMime a owl:DatatypeProperty ; rdfs:domain cipa:AdjuntoMultimedia ; rdfs:range xsd:string ; rdfs:label "tipo MIME"@es .
 
-cipa:areasConocimiento a cipa:EsquemaAreasConocimiento ; skos:prefLabel "Areas de conocimiento CIPA"@es .
-cipa:area-biologia a cipa:AreaConocimiento ; skos:inScheme cipa:areasConocimiento ; skos:prefLabel "Biologia"@es .
-cipa:area-ambiente a cipa:AreaConocimiento ; skos:inScheme cipa:areasConocimiento ; skos:prefLabel "Ambiente"@es .
-cipa:area-botanica a cipa:AreaConocimiento ; skos:inScheme cipa:areasConocimiento ; skos:prefLabel "Botanica"@es .
-cipa:area-zoologia a cipa:AreaConocimiento ; skos:inScheme cipa:areasConocimiento ; skos:prefLabel "Zoologia"@es .
-cipa:estado-activo a cipa:EstadoProtocolo ; skos:prefLabel "Activo"@es .
-cipa:estado-inactivo a cipa:EstadoProtocolo ; skos:prefLabel "Inactivo"@es .
-cipa:respuesta-texto-libre a cipa:TipoRespuesta ; skos:prefLabel "Texto libre"@es .
-cipa:respuesta-selector-unico a cipa:TipoRespuesta ; skos:prefLabel "Selector unico"@es .
-cipa:respuesta-selector-multiple a cipa:TipoRespuesta ; skos:prefLabel "Selector multiple"@es .
-cipa:expertise-novato a cipa:TipoExpertise ; skos:prefLabel "Novato"@es .
-cipa:expertise-intermedio a cipa:TipoExpertise ; skos:prefLabel "Intermedio"@es .
-cipa:expertise-experto a cipa:TipoExpertise ; skos:prefLabel "Experto"@es .
+cipa:area-biologia a cipa:AreaConocimiento ; rdfs:label "Biologia"@es .
+cipa:area-ambiente a cipa:AreaConocimiento ; rdfs:label "Ambiente"@es .
+cipa:area-botanica a cipa:AreaConocimiento ; rdfs:label "Botanica"@es .
+cipa:area-zoologia a cipa:AreaConocimiento ; rdfs:label "Zoologia"@es .
+cipa:estado-activo a cipa:EstadoProtocolo ; rdfs:label "Activo"@es .
+cipa:estado-inactivo a cipa:EstadoProtocolo ; rdfs:label "Inactivo"@es .
+cipa:respuesta-texto-libre a cipa:TipoRespuesta ; rdfs:label "Texto libre"@es .
+cipa:respuesta-selector-unico a cipa:TipoRespuesta ; rdfs:label "Selector unico"@es .
+cipa:respuesta-selector-multiple a cipa:TipoRespuesta ; rdfs:label "Selector multiple"@es .
+cipa:expertise-novato a cipa:TipoExpertise ; rdfs:label "Novato"@es .
+cipa:expertise-intermedio a cipa:TipoExpertise ; rdfs:label "Intermedio"@es .
+cipa:expertise-experto a cipa:TipoExpertise ; rdfs:label "Experto"@es .
 
 cipa:Proyecto
   rdfs:subClassOf [

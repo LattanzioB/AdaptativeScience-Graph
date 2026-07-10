@@ -19,7 +19,6 @@ Configuracion esperada:
 - Repository ID: `cipa-local`
 - Ruleset: `rdfsplus-optimized`
 - SameAs: deshabilitado para evitar expansion innecesaria del grafo
-- GeoSPARQL: habilitar desde GraphDB si las historias H1.5/H2.4 usan filtros espaciales en la entrega
 
 ## Prueba de humo
 

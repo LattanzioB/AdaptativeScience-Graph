@@ -14,12 +14,12 @@ Este documento fija los prefijos, bases IRI y convenciones de nombres del TP par
 
 | Prefijo | IRI base | Uso |
 |---|---|---|
-| `sosa:` | `http://www.w3.org/ns/sosa/` | Observaciones, muestras y sensores cuando aplique. |
-| `prov:` | `http://www.w3.org/ns/prov#` | Procedencia de acciones, datos y contribuciones. |
-| `skos:` | `http://www.w3.org/2004/02/skos/core#` | Taxonomias y areas de conocimiento. |
 | `foaf:` | `http://xmlns.com/foaf/0.1/` | Personas y datos de perfil. |
-| `geo:` | `http://www.opengis.net/ont/geosparql#` | Geometrias y relaciones espaciales. |
 | `sh:` | `http://www.w3.org/ns/shacl#` | Shapes y reglas de validacion. |
+
+> Se evaluaron y descartaron alineaciones con `sosa:`, `prov:`, `skos:` y `geo:`/GeoSPARQL por no aportar semantica
+> mas alla de la clase heredada (ver [decisiones-modelado.md](decisiones-modelado.md)); `foaf:` se mantiene porque
+> sus propiedades (`foaf:name`) se usan efectivamente en los datos de `cipa:Persona`.
 
 ## Patron de IRIs de datos
 

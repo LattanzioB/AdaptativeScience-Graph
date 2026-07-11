@@ -56,6 +56,26 @@ lo que la reutilizacion tiene un beneficio semantico real y verificable, no solo
 - `cipa:areaInteres` queda como propiedad derivable para consultas o materializacion posterior.
 - `cipa:nivelExpertise` apunta a `cipa:TipoExpertise` (`novato`, `intermedio`, `experto`) y puede asignarse por regla o curacion manual segun frecuencia/calidad de muestras.
 
+## Medallas via Shapes (E5)
+
+- Patron **"conformidad = ganador"**: `shapes/badges.ttl` define `cipa:BadgeAficionado/Explorador/Naturalista`, un `sh:NodeShape`
+  por medalla con `sh:targetClass cipa:Persona`. Cada shape trae una restriccion `sh:sparql` cuyo `SELECT`
+  devuelve `$this` como **violacion** cuando la persona **no** alcanza el umbral; por lo tanto, una `cipa:Persona`
+  que **conforma** (sin violaciones) es ganadora de esa medalla.
+- El `SELECT` puentea `cipa:Persona -> pbl:PlayerState` recorriendo `?player owl:sameAs $this` (triple ya
+  asertada en `data/juego-eventos.ttl`, sin necesitar razonamiento OWL) y `pbl:forPlayer`, fija el juego
+  `juego/relevamiento` (unico existente en los datos) y lee el umbral con `pbl:minPoints` de la medalla en
+  cuestion en vez de un numero fijo en la shape.
+- **Precedencia (H3.2):** en vez de recorrer la cadena `pbl:requiresBadge` dentro del `SELECT`, cada shape repite
+  el umbral ya incremental de su medalla (M1=50, M2=100, M3=200); como M2/M3 ya incluyen el umbral de la medalla
+  previa, no hace falta evaluar `earnedBadge` (evita circularidad: la medalla todavia no existe como dato en el
+  momento de validar).
+- **Materializacion (H5.4):** `shapes/materialize-badges.rq` es un `CONSTRUCT` con el mismo criterio (balance de
+  `PlayerState` >= `minPoints` de la medalla) que produce `pbl:earnedBadge` para cada `pbl:Player` ganador. Es la
+  **unica fuente** de `pbl:earnedBadge` — no se asevera a mano en `data/player-state.ttl`. El flujo es: validar
+  con `shapes/badges.ttl` -> construir con `shapes/materialize-badges.rq` -> cargar el resultado en GraphDB junto
+  con el resto de los datos. Ver `Docs/estados-jugador-e4.md` para el resultado esperado por persona.
+
 ## Consistencia
 
 - No se declaran clases disjuntas en esta primera version para evitar inconsistencias accidentales al poblar el grafo.

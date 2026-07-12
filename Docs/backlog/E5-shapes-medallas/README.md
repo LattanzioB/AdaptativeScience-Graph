@@ -20,3 +20,10 @@ tanto, una `cipa:Persona` que **conforma** (sin violaciones) es ganadora de esa 
 
 ## Definition of Done (DoD)
 `shapes/badges.ttl` determina correctamente y de forma reproducible quién gana cada medalla; una persona no elegible **no** conforma; los resultados coinciden con E4.
+
+## Estado de implementación
+
+- H5.1 completada: patrón "conformidad = ganador" con `sh:sparql` sobre `sh:targetClass cipa:Persona`, documentado en `Docs/decisiones-modelado.md`.
+- H5.2 completada: `cipa:BadgeAficionado/Explorador/Naturalista` en `shapes/badges.ttl`, cada una leyendo `pbl:minPoints` de su medalla (50/100/200); la precedencia queda resuelta por el umbral incremental, sin recorrer `pbl:requiresBadge`.
+- H5.3 completada: validación sobre el dataset de E4 produce exactamente 6 violaciones, coincidiendo con `Docs/estados-jugador-e4.md`. Evidencia en `Docs/verificacion-e5-medallas.md`.
+- H5.4 completada: `shapes/materialize-badges.rq` (`CONSTRUCT`) deriva `pbl:earnedBadge` para los 6 pares (persona, medalla) esperados. Carga en GraphDB queda pendiente de E6 (repositorio local).

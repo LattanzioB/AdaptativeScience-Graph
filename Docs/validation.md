@@ -44,6 +44,14 @@ python shapes/validate.py --data shapes/examples/smoke-invalid.ttl --shapes shap
 
 El tercer comando debe finalizar con codigo distinto de cero y reportar que la persona sin `foaf:name` viola el shape.
 
+Medallas E5 (`sh:sparql`, patron "conformidad = ganador") sobre el dataset de E4, `--data` acepta varios archivos:
+
+```powershell
+python shapes/validate.py --data data/personas.ttl data/juego.ttl data/juego-eventos.ttl data/player-state.ttl --shapes shapes/badges.ttl --inference none
+```
+
+Debe finalizar con codigo distinto de cero y reportar exactamente 6 violaciones (Lucia: Aficionado+Explorador+Naturalista, Matias: Explorador+Naturalista, Bruno: Naturalista) — cada persona que **no** aparece violando una `cipa:BadgeAficionado/Explorador/Naturalista` es ganadora de esa medalla. Ver `Docs/estados-jugador-e4.md` para el resultado esperado completo.
+
 ## Chequeos manuales de entorno
 
 - Protege/HermiT o Pellet: abrir `ontology/cipa-domain.ttl` y confirmar que no haya clases insatisfacibles.

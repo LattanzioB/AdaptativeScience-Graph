@@ -1,0 +1,76 @@
+@prefix cipa: <https://w3id.org/cipa/ontology#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# Patron "conformidad = ganador" (H5.1): cada shape targetea cipa:Persona y su
+# sh:sparql devuelve $this como VIOLACION cuando la persona NO alcanza el
+# umbral de la medalla. Por lo tanto, una Persona que conforma (sin
+# violaciones) es ganadora; ver Docs/decisiones-modelado.md.
+#
+# El SELECT puentea cipa:Persona -> pbl:PlayerState via owl:sameAs (jugador) +
+# pbl:forPlayer, fijando el juego "relevamiento" (unico existente en los
+# datos) y leyendo el umbral desde pbl:minPoints de la medalla en cuestion
+# (no un numero fijo en la shape).
+#
+# Precedencia (H5.2, Opcion A): Explorador exige su propio umbral (100), que ya
+# implica el de Aficionado (50); Naturalista exige el suyo (200), que ya
+# implica el de Explorador. No se repite la cadena requiresBadge en el SELECT.
+
+cipa:BadgeAficionado a sh:NodeShape ;
+  sh:targetClass cipa:Persona ;
+  sh:sparql [
+    sh:message "No alcanza el umbral de puntos de la medalla Aficionado."@es ;
+    sh:select """
+      PREFIX pbl: <https://w3id.org/cipa/pbl#>
+      PREFIX owl: <http://www.w3.org/2002/07/owl#>
+      SELECT $this WHERE {
+        FILTER NOT EXISTS {
+          ?player owl:sameAs $this .
+          ?estado pbl:forPlayer ?player ;
+                  pbl:playsGame <https://w3id.org/cipa/data/juego/relevamiento> ;
+                  pbl:pointsBalance ?balance .
+          <https://w3id.org/cipa/data/medalla/aficionado> pbl:minPoints ?umbral .
+          FILTER (?balance >= ?umbral)
+        }
+      }
+    """
+  ] .
+
+cipa:BadgeExplorador a sh:NodeShape ;
+  sh:targetClass cipa:Persona ;
+  sh:sparql [
+    sh:message "No alcanza el umbral de puntos de la medalla Explorador."@es ;
+    sh:select """
+      PREFIX pbl: <https://w3id.org/cipa/pbl#>
+      PREFIX owl: <http://www.w3.org/2002/07/owl#>
+      SELECT $this WHERE {
+        FILTER NOT EXISTS {
+          ?player owl:sameAs $this .
+          ?estado pbl:forPlayer ?player ;
+                  pbl:playsGame <https://w3id.org/cipa/data/juego/relevamiento> ;
+                  pbl:pointsBalance ?balance .
+          <https://w3id.org/cipa/data/medalla/explorador> pbl:minPoints ?umbral .
+          FILTER (?balance >= ?umbral)
+        }
+      }
+    """
+  ] .
+
+cipa:BadgeNaturalista a sh:NodeShape ;
+  sh:targetClass cipa:Persona ;
+  sh:sparql [
+    sh:message "No alcanza el umbral de puntos de la medalla Naturalista."@es ;
+    sh:select """
+      PREFIX pbl: <https://w3id.org/cipa/pbl#>
+      PREFIX owl: <http://www.w3.org/2002/07/owl#>
+      SELECT $this WHERE {
+        FILTER NOT EXISTS {
+          ?player owl:sameAs $this .
+          ?estado pbl:forPlayer ?player ;
+                  pbl:playsGame <https://w3id.org/cipa/data/juego/relevamiento> ;
+                  pbl:pointsBalance ?balance .
+          <https://w3id.org/cipa/data/medalla/naturalista> pbl:minPoints ?umbral .
+          FILTER (?balance >= ?umbral)
+        }
+      }
+    """
+  ] .

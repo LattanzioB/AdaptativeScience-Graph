@@ -9,21 +9,24 @@ from pyshacl import validate
 from rdflib import Graph
 
 
-def parse_turtle(path: Path) -> Graph:
+def parse_turtle(paths: list[Path]) -> Graph:
     graph = Graph()
-    graph.parse(path, format="turtle")
+    for path in paths:
+        graph.parse(path, format="turtle")
     return graph
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Validate Turtle data with SHACL.")
-    parser.add_argument("--data", required=True, type=Path, help="Data graph in Turtle format.")
+    parser.add_argument(
+        "--data", required=True, type=Path, nargs="+", help="Data graph(s) in Turtle format."
+    )
     parser.add_argument("--shapes", required=True, type=Path, help="SHACL shapes graph in Turtle format.")
     parser.add_argument("--inference", default="rdfs", choices=["none", "rdfs", "owlrl", "both"])
     args = parser.parse_args()
 
     data_graph = parse_turtle(args.data)
-    shapes_graph = parse_turtle(args.shapes)
+    shapes_graph = parse_turtle([args.shapes])
 
     conforms, report_graph, report_text = validate(
         data_graph,

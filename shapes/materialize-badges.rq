@@ -1,0 +1,23 @@
+# H5.4 - Materializa pbl:earnedBadge para cada pbl:Player cuya Persona conforma
+# a la BadgeShape correspondiente (shapes/badges.ttl). Mismo criterio que las
+# shapes (balance de puntos del PlayerState de "relevamiento" >= minPoints de
+# la medalla), asi que el resultado coincide con H5.3 por construccion.
+# Idempotente: reconstruye siempre el mismo conjunto de triplas.
+PREFIX cipa: <https://w3id.org/cipa/ontology#>
+PREFIX pbl: <https://w3id.org/cipa/pbl#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+
+CONSTRUCT {
+  ?player pbl:earnedBadge ?badge .
+}
+WHERE {
+  ?persona a cipa:Persona .
+  ?player a pbl:Player ;
+          owl:sameAs ?persona .
+  ?estado pbl:forPlayer ?player ;
+          pbl:playsGame <https://w3id.org/cipa/data/juego/relevamiento> ;
+          pbl:pointsBalance ?balance .
+  ?badge a pbl:Badge ;
+         pbl:minPoints ?umbral .
+  FILTER (?balance >= ?umbral)
+}

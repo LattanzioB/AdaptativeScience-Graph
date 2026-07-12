@@ -29,6 +29,7 @@ python shapes/validate.py --data data/smoke.ttl --shapes shapes/empty.ttl
 python shapes/validate.py --data data/smoke.ttl --shapes shapes/domain-smoke.ttl --inference rdfs
 python shapes/validate.py --data shapes/examples/smoke-valid.ttl --shapes shapes/examples/sparql-person-shape.ttl
 python shapes/validate.py --data shapes/examples/smoke-invalid.ttl --shapes shapes/examples/sparql-person-shape.ttl
+python shapes/validate.py --data data/personas.ttl data/juego.ttl data/juego-eventos.ttl data/player-state.ttl --shapes shapes/badges.ttl --inference none
 ```
 
 3. Levantar GraphDB local:

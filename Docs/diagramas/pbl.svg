@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="680" viewBox="0 0 1120 680" role="img" aria-labelledby="title desc">
+  <title id="title">Ontologia PBL</title>
+  <desc id="desc">Modelo de juego con actividades, reglas de puntos, estados, medallas y leaderboard.</desc>
+  <style>
+    .box{fill:#f8fafc;stroke:#334155;stroke-width:2;rx:8}
+    .game{fill:#e0f2fe}
+    .points{fill:#dcfce7}
+    .badge{fill:#fef3c7}
+    .label{font:600 18px Arial,sans-serif;fill:#0f172a}
+    .small{font:14px Arial,sans-serif;fill:#334155}
+    .edge{stroke:#475569;stroke-width:2;fill:none;marker-end:url(#arrow)}
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect x="460" y="40" width="190" height="70" class="box game"/>
+  <text x="555" y="73" text-anchor="middle" class="label">Game</text>
+  <text x="555" y="96" text-anchor="middle" class="small">relevamiento</text>
+  <rect x="80" y="190" width="190" height="70" class="box points"/>
+  <text x="175" y="222" text-anchor="middle" class="label">Activity</text>
+  <text x="175" y="246" text-anchor="middle" class="small">protocolo/foto/geo</text>
+  <rect x="330" y="190" width="190" height="70" class="box points"/>
+  <text x="425" y="222" text-anchor="middle" class="label">PointRule</text>
+  <text x="425" y="246" text-anchor="middle" class="small">pointValue</text>
+  <rect x="590" y="190" width="190" height="70" class="box badge"/>
+  <text x="685" y="222" text-anchor="middle" class="label">Badge</text>
+  <text x="685" y="246" text-anchor="middle" class="small">minPoints 50/100/200</text>
+  <rect x="850" y="190" width="190" height="70" class="box badge"/>
+  <text x="945" y="222" text-anchor="middle" class="label">Leaderboard</text>
+  <text x="945" y="246" text-anchor="middle" class="small">ranking del juego</text>
+  <rect x="200" y="390" width="190" height="70" class="box game"/>
+  <text x="295" y="422" text-anchor="middle" class="label">Player</text>
+  <text x="295" y="446" text-anchor="middle" class="small">owl:sameAs Persona</text>
+  <rect x="470" y="390" width="190" height="70" class="box points"/>
+  <text x="565" y="422" text-anchor="middle" class="label">PlayerState</text>
+  <text x="565" y="446" text-anchor="middle" class="small">pointsBalance</text>
+  <rect x="740" y="390" width="190" height="70" class="box points"/>
+  <text x="835" y="422" text-anchor="middle" class="label">PointAward</text>
+  <text x="835" y="446" text-anchor="middle" class="small">fromContribution</text>
+  <rect x="470" y="550" width="190" height="70" class="box badge"/>
+  <text x="565" y="582" text-anchor="middle" class="label">earnedBadge</text>
+  <text x="565" y="606" text-anchor="middle" class="small">materializada</text>
+  <path d="M505 110 L220 190" class="edge"/>
+  <text x="326" y="142" class="small">hasActivity</text>
+  <path d="M535 110 L455 190" class="edge"/>
+  <text x="467" y="150" class="small">hasRule</text>
+  <path d="M585 110 L665 190" class="edge"/>
+  <text x="625" y="150" class="small">hasBadge</text>
+  <path d="M650 78 C780 80 880 120 940 190" class="edge"/>
+  <text x="830" y="98" class="small">hasLeaderboard</text>
+  <path d="M330 225 H270" class="edge"/>
+  <text x="300" y="214" text-anchor="middle" class="small">rewardsActivity</text>
+  <path d="M390 425 H470" class="edge"/>
+  <text x="430" y="414" text-anchor="middle" class="small">forPlayer</text>
+  <path d="M660 425 H740" class="edge"/>
+  <text x="700" y="414" text-anchor="middle" class="small">fromAward</text>
+  <path d="M565 460 V550" class="edge"/>
+  <text x="580" y="510" class="small">balance &gt;= minPoints</text>
+  <path d="M660 585 C760 585 780 305 700 260" class="edge"/>
+  <text x="774" y="520" class="small">badge ganada</text>
+</svg>

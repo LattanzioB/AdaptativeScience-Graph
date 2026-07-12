@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="520" viewBox="0 0 1120 520" role="img" aria-labelledby="title desc">
+  <title id="title">Protocolo como DAG</title>
+  <desc id="desc">Ejemplo de protocolo con pasos y bifurcaciones condicionales.</desc>
+  <style>
+    .node{fill:#f8fafc;stroke:#334155;stroke-width:2;rx:8}
+    .start{fill:#e0f2fe}
+    .branch{fill:#fef3c7}
+    .end{fill:#dcfce7}
+    .label{font:600 18px Arial,sans-serif;fill:#0f172a}
+    .small{font:14px Arial,sans-serif;fill:#334155}
+    .edge{stroke:#475569;stroke-width:2;fill:none;marker-end:url(#arrow)}
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect x="70" y="210" width="190" height="70" class="node start"/>
+  <text x="165" y="242" text-anchor="middle" class="label">Inicio</text>
+  <text x="165" y="266" text-anchor="middle" class="small">tienePrimerPaso</text>
+  <rect x="330" y="210" width="210" height="70" class="node"/>
+  <text x="435" y="242" text-anchor="middle" class="label">Cuestionario</text>
+  <text x="435" y="266" text-anchor="middle" class="small">selecciona opcion</text>
+  <rect x="620" y="80" width="210" height="70" class="node branch"/>
+  <text x="725" y="112" text-anchor="middle" class="label">Foto arbol</text>
+  <text x="725" y="136" text-anchor="middle" class="small">valorMultimedia</text>
+  <rect x="620" y="340" width="210" height="70" class="node branch"/>
+  <text x="725" y="372" text-anchor="middle" class="label">Confirmar exotica</text>
+  <text x="725" y="396" text-anchor="middle" class="small">valorTexto/opcion</text>
+  <rect x="900" y="210" width="170" height="70" class="node end"/>
+  <text x="985" y="242" text-anchor="middle" class="label">Terminal</text>
+  <text x="985" y="266" text-anchor="middle" class="small">muestra completa</text>
+  <path d="M260 245 H330" class="edge"/>
+  <text x="295" y="234" text-anchor="middle" class="small">Transicion</text>
+  <path d="M540 225 C590 190 610 150 620 125" class="edge"/>
+  <text x="575" y="167" class="small">opcion: arbol</text>
+  <path d="M540 265 C590 305 610 340 620 375" class="edge"/>
+  <text x="573" y="323" class="small">opcion: especie</text>
+  <path d="M830 115 C900 125 940 160 970 210" class="edge"/>
+  <text x="905" y="126" class="small">fin</text>
+  <path d="M830 375 C900 365 940 330 970 280" class="edge"/>
+  <text x="905" y="368" class="small">fin</text>
+  <text x="70" y="470" class="small">Las aristas son instancias de cipa:Transicion con cipa:desdePaso, cipa:haciaPaso y disparadaPor cuando hay condicion.</text>
+</svg>

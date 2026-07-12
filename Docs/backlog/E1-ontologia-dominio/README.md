@@ -29,6 +29,6 @@
 - H1.4 completada: `Transicion` reificada, `desdePaso`, `haciaPaso`, `disparadaPor` y atajo `siguientePaso`.
 - H1.5 completada: `Muestra`, `MuestraRespuesta`, `Ubicacion`, `AdjuntoMultimedia` y reglas SHACL de compatibilidad.
 - H1.6 completada: `Persona`, `personaId`, clave OWL y participacion derivable.
-- H1.7 completada: alineaciones livianas con SOSA, PROV-O, SKOS, FOAF y GeoSPARQL en la ontologia y en `Docs/decisiones-modelado.md`.
+- H1.7 completada: se descartaron las alineaciones con SOSA, PROV-O, SKOS y GeoSPARQL por no aportar semantica mas alla de la clase heredada; se mantiene FOAF (unica con uso real en los datos). Ver `Docs/decisiones-modelado.md`.
 - H1.8 completada localmente con validacion RDF/SHACL; el razonador Protege y la carga GraphDB quedan como chequeo manual de entorno.
 - H1.9 completada: `nivelExpertise`, escala de expertise y `areaInteres` derivable.

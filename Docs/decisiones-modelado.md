@@ -23,20 +23,31 @@ Este documento registra las decisiones semanticas usadas por la ontologia de dom
 - El adjunto subido por una persona cuelga de `cipa:MuestraRespuesta` mediante `cipa:valorMultimedia`; no cuelga de `cipa:EnunciadoMultimedia`, porque el enunciado pertenece a la definicion del protocolo.
 - Las reglas de compatibilidad se validan con SHACL en `shapes/domain-smoke.ttl`: respuestas multimedia requieren `cipa:valorMultimedia`; respuestas de cuestionario requieren `cipa:valorTexto` o `cipa:seleccionaOpcion`.
 
-## Alineaciones livianas
+## Alineaciones con vocabularios estandar
 
-Se eligio mapeo liviano en vez de `owl:imports` para evitar depender de resolucion externa durante la carga local en GraphDB.
+Criterio adoptado: una alineacion con un vocabulario externo (`rdfs:subClassOf`/`rdfs:subPropertyOf`, sin
+`owl:imports`) solo se justifica si aporta semantica verificable mas alla de la clase heredada, es decir, si
+alguna propiedad propia de ese vocabulario se usa en los datos o en una consulta. Bajo ese criterio se descartan
+las alineaciones con SOSA, PROV-O, SKOS y GeoSPARQL: SKOS es un vocabulario para taxonomias/vocabularios
+controlados y no aplica a clases de dominio propias como `AreaConocimiento` o `EstadoProtocolo` (que no son un
+tesauro externo); tampoco se usaban propiedades propias de SOSA (`sosa:hasResult`, `sosa:usedProcedure`, ...) ni
+de GeoSPARQL (`geo:asWKT`); y `prov:wasAttributedTo` solo se ejercitaba por inferencia sin sumar semantica que
+`cipa:respondidaPor` no diera ya por si sola.
 
-| Termino CIPA | Alineacion | Justificacion |
-|---|---|---|
-| `cipa:AreaConocimiento` | `rdfs:subClassOf skos:Concept` | Permite taxonomias controladas de areas y etiquetas multilingues. |
-| `cipa:EsquemaAreasConocimiento` | `rdfs:subClassOf skos:ConceptScheme` | Agrupa los conceptos de area del TP. |
-| `cipa:Protocolo` | `rdfs:subClassOf sosa:Procedure` | Un protocolo funciona como procedimiento de observacion. |
-| `cipa:Muestra` | `rdfs:subClassOf sosa:ObservationCollection` | Una muestra agrupa observaciones/respuestas de una ejecucion. |
-| `cipa:MuestraRespuesta` | `rdfs:subClassOf sosa:Observation` | Cada respuesta observa o registra el resultado de un paso. |
-| `cipa:respondidaPor` | `rdfs:subPropertyOf prov:wasAttributedTo` | Habilita consultar atribucion con PROV-O. |
-| `cipa:Persona` | `rdfs:subClassOf foaf:Person, prov:Agent` | Modela identidad y agente responsable de aportes. |
-| `cipa:Ubicacion` | `rdfs:subClassOf geo:Feature` | Deja preparada la evolucion a GeoSPARQL/WKT. |
+Decision: se descartan las alineaciones con `sosa:`, `prov:`, `skos:` y `geo:`. El dominio modela sus
+propios conceptos cerrados (`AreaConocimiento`, `EstadoProtocolo`, `TipoRespuesta`, `TipoExpertise`) como clases e
+individuos `cipa:` simples, etiquetados con `rdfs:label` en vez de `skos:prefLabel`; `Ubicacion` expone
+`cipa:latitud`/`cipa:longitud` como atributos propios en vez de alinearse con `geo:Feature`. Se elimino tambien
+`cipa:EsquemaAreasConocimiento` (existia solo para sostener el patron `skos:ConceptScheme`).
+
+Se mantiene unicamente la alineacion con **FOAF**: `cipa:Persona rdfs:subClassOf foaf:Person`. A diferencia de las
+demas, esta si se explota en los datos (`foaf:name` aparece asertado en `data/personas.ttl` y `data/smoke.ttl`), por
+lo que la reutilizacion tiene un beneficio semantico real y verificable, no solo declarativo.
+
+> Nota de impacto: la consulta de humo `queries/inference-smoke.rq` ya no depende de `prov:wasAttributedTo`. El
+> requisito 6.a.ii (consulta sobre tripletas inferidas, historia H6.3) debera apoyarse en una inferencia
+> `rdfs:subClassOf`/`rdfs:subPropertyOf` propia del dominio `cipa:` (por ejemplo `cipa:tieneProtocoloActivo
+> rdfs:subPropertyOf cipa:tieneProtocolo`) en lugar de la alineacion con PROV-O.
 
 ## Perfil colaborador
 

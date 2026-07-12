@@ -1,0 +1,19 @@
+# E6/H6.3 - Consulta dependiente de inferencia.
+#
+# En los datos se asevera que las personas son cipa:Persona. La T-Box declara:
+# cipa:Persona rdfs:subClassOf foaf:Person.
+# Con el ruleset rdfsplus-optimized de GraphDB, esta consulta devuelve personas
+# al consultar por foaf:Person. Sin razonador, no debe devolver filas porque no
+# hay triples explicitos ?persona a foaf:Person en la A-Box.
+PREFIX cipa: <https://w3id.org/cipa/ontology#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?persona (SAMPLE(?label) AS ?personaLabel)
+WHERE {
+  ?persona a cipa:Persona, foaf:Person .
+
+  OPTIONAL { ?persona rdfs:label ?label . }
+}
+GROUP BY ?persona
+ORDER BY ?persona

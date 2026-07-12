@@ -1,0 +1,19 @@
+# E6/H6.6 - Medallas obtenidas por una persona.
+# Requiere cargar las triplas materializadas pbl:earnedBadge de H5.4.
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX pbl: <https://w3id.org/cipa/pbl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?persona ?personaLabel ?player ?badge ?badgeLabel ?minPoints
+WHERE {
+  VALUES ?persona { <https://w3id.org/cipa/data/persona/ana-perez> }
+
+  ?player owl:sameAs ?persona ;
+    pbl:earnedBadge ?badge .
+
+  ?badge rdfs:label ?badgeLabel ;
+    pbl:minPoints ?minPoints .
+
+  OPTIONAL { ?persona rdfs:label ?personaLabel . }
+}
+ORDER BY ?minPoints

@@ -1,0 +1,22 @@
+# E6/H6.2 - Consulta A: intereses/aportes por area.
+# Cambiar el VALUES para consultar otra area del catalogo cipa:area-*.
+PREFIX cipa: <https://w3id.org/cipa/ontology#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?area ?areaLabel ?persona ?personaLabel (COUNT(DISTINCT ?muestra) AS ?aportes)
+WHERE {
+  VALUES ?area { cipa:area-botanica }
+
+  ?muestra a cipa:Muestra ;
+    cipa:respondidaPor ?persona ;
+    cipa:ejecutaProtocolo ?protocolo .
+
+  ?proyecto cipa:tieneProtocoloActivo ?protocolo ;
+    cipa:perteneceA ?area .
+
+  OPTIONAL { ?area rdfs:label ?areaLabel . }
+  OPTIONAL { ?persona foaf:name ?personaLabel . }
+}
+GROUP BY ?area ?areaLabel ?persona ?personaLabel
+ORDER BY DESC(?aportes) ?personaLabel

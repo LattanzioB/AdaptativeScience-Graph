@@ -1,0 +1,27 @@
+# E6/H6.2 - Consulta B: camino multi-hop de un protocolo reificado con cipa:Transicion.
+# Cambiar el VALUES para reconstruir otro protocolo.
+PREFIX cipa: <https://w3id.org/cipa/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?protocolo ?desde ?desdeLabel ?transicion ?opcionLabel ?hacia ?haciaLabel
+WHERE {
+  VALUES ?protocolo { <https://w3id.org/cipa/data/protocolo/arboles-nativos> }
+
+  ?protocolo cipa:tienePrimerPaso ?primerPaso .
+
+  ?transicion a cipa:Transicion ;
+    cipa:desdePaso ?desde ;
+    cipa:haciaPaso ?hacia .
+
+  # Desde el primer paso, recorre cero o mas arcos desdePaso/haciaPaso
+  # para traer todas las transiciones alcanzables, incluidas las ramas.
+  ?primerPaso (^cipa:desdePaso/cipa:haciaPaso)* ?desde .
+
+  OPTIONAL { ?desde rdfs:label ?desdeLabel . }
+  OPTIONAL { ?hacia rdfs:label ?haciaLabel . }
+  OPTIONAL {
+    ?transicion cipa:disparadaPor ?opcion .
+    OPTIONAL { ?opcion rdfs:label ?opcionLabel . }
+  }
+}
+ORDER BY ?desdeLabel ?haciaLabel

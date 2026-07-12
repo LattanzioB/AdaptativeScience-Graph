@@ -1,0 +1,18 @@
+# E5/H5.4 - Snapshot materializado de medallas obtenidas.
+# Generado desde shapes/materialize-badges.rq sobre:
+# data/personas.ttl, data/juego.ttl, data/juego-eventos.ttl, data/player-state.ttl.
+# No es dato fuente: es el resultado derivado que E6 carga en GraphDB para
+# responder consultas directas con pbl:earnedBadge.
+@prefix pbl: <https://w3id.org/cipa/pbl#> .
+
+<https://w3id.org/cipa/data/player/ana-perez> pbl:earnedBadge
+  <https://w3id.org/cipa/data/medalla/aficionado>,
+  <https://w3id.org/cipa/data/medalla/explorador>,
+  <https://w3id.org/cipa/data/medalla/naturalista> .
+
+<https://w3id.org/cipa/data/player/bruno-lattanzio> pbl:earnedBadge
+  <https://w3id.org/cipa/data/medalla/aficionado>,
+  <https://w3id.org/cipa/data/medalla/explorador> .
+
+<https://w3id.org/cipa/data/player/matias-cabrera> pbl:earnedBadge
+  <https://w3id.org/cipa/data/medalla/aficionado> .

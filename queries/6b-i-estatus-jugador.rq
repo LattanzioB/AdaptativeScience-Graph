@@ -1,0 +1,36 @@
+# E6/H6.4 - Estatus completo de una persona jugadora para un juego.
+# Cambiar VALUES ?persona / ?game para parametrizar la consulta.
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX pbl: <https://w3id.org/cipa/pbl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?persona ?personaLabel ?game ?gameLabel ?estado ?balance
+       ?badge ?badgeLabel ?minPoints ?estadoMedalla ?progresoPorcentaje
+       ?earnedBadgeMaterializada
+WHERE {
+  VALUES ?persona { <https://w3id.org/cipa/data/persona/ana-perez> }
+  VALUES ?game { <https://w3id.org/cipa/data/juego/relevamiento> }
+
+  ?player owl:sameAs ?persona .
+  ?estado a pbl:PlayerState ;
+    pbl:forPlayer ?player ;
+    pbl:playsGame ?game ;
+    pbl:pointsBalance ?balance .
+
+  ?game pbl:hasBadge ?badge .
+  ?badge rdfs:label ?badgeLabel ;
+    pbl:minPoints ?minPoints .
+
+  OPTIONAL { ?persona rdfs:label ?personaLabel . }
+  OPTIONAL { ?game rdfs:label ?gameLabel . }
+
+  BIND(IF(?balance >= ?minPoints, "obtenida", "pendiente") AS ?estadoMedalla)
+  BIND(IF(?balance >= ?minPoints, 100,
+    ROUND((xsd:decimal(?balance) / xsd:decimal(?minPoints)) * 100)
+  ) AS ?progresoPorcentaje)
+  # EXISTS en vez de OPTIONAL+BIND+BOUND: GraphDB 10.8 evalua mal ese idiom
+  # (invierte el resultado); EXISTS da la semantica correcta en ambos motores.
+  BIND(EXISTS { ?player pbl:earnedBadge ?badge } AS ?earnedBadgeMaterializada)
+}
+ORDER BY ?minPoints

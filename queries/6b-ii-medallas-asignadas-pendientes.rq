@@ -1,0 +1,28 @@
+# E6/H6.5 - Medallas obtenidas vs. pendientes para una persona en un juego.
+# La lista posible sale del catalogo pbl:hasBadge del juego.
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX pbl: <https://w3id.org/cipa/pbl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?persona ?personaLabel ?game ?badge ?badgeLabel ?minPoints ?estadoMedalla ?puntosActuales ?puntosRestantes
+WHERE {
+  VALUES ?persona { <https://w3id.org/cipa/data/persona/matias-cabrera> }
+  VALUES ?game { <https://w3id.org/cipa/data/juego/relevamiento> }
+
+  ?player owl:sameAs ?persona .
+  ?estado pbl:forPlayer ?player ;
+    pbl:playsGame ?game ;
+    pbl:pointsBalance ?puntosActuales .
+
+  ?game pbl:hasBadge ?badge .
+  ?badge rdfs:label ?badgeLabel ;
+    pbl:minPoints ?minPoints .
+
+  OPTIONAL { ?persona rdfs:label ?personaLabel . }
+
+  # EXISTS en vez de OPTIONAL+BIND+BOUND: GraphDB 10.8 evalua mal ese idiom
+  # (invierte el resultado); EXISTS da la semantica correcta en ambos motores.
+  BIND(IF(EXISTS { ?player pbl:earnedBadge ?badge }, "obtenida", "pendiente") AS ?estadoMedalla)
+  BIND(IF(?puntosActuales >= ?minPoints, 0, ?minPoints - ?puntosActuales) AS ?puntosRestantes)
+}
+ORDER BY ?minPoints

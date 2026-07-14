@@ -81,3 +81,8 @@ lo que la reutilizacion tiene un beneficio semantico real y verificable, no solo
 - No se declaran clases disjuntas en esta primera version para evitar inconsistencias accidentales al poblar el grafo.
 - Las cardinalidades duras se mantienen al minimo: la regla de unico protocolo activo se expresa como propiedad funcional y como maximo 1, mientras que obligatoriedad de datos de humo se verifica con SHACL.
 - El chequeo local cubre parsing RDF/OWL y reglas SHACL; el razonador de Protege y la carga GraphDB completa quedan documentados como validacion manual de entorno.
+
+## Consultas excluidas de la entrega
+
+- La consulta de leaderboard no se incluye entre las seis consultas de E6 porque la consigna pide demostrar consultas directas, inferidas y de medallas. El leaderboard queda modelado en `ontology/pbl.ttl` y `data/juego.ttl`, pero no agrega una verificacion semantica distinta a `PlayerState`, `PointAward` y `earnedBadge`.
+- En cambio, se prioriza el perfil del colaborador porque conecta el dominio con el comportamiento observable: una persona tiene identidad estable, area de interes derivable, expertise liviano y aportes trazables desde muestras reales.
